@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Admin · FRAS – Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<section class="dashboard-grid">
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge-soft">
+          <span class="pill-pill"></span>
+          FRAS admin control
+        </span>
+        <h1 class="hero-title" style="font-size: 1.7rem; margin-top: 14px;">
+          Live recognition &amp; control
+        </h1>
+        <p class="hero-subtitle" style="max-width: 100%; margin-top: 10px;">
+          Use this panel to start the FRAS face recognition session, monitor
+          attendance being marked in real time and export complete logs as CSV.
+        </p>
+      </div>
+
+      <div class="chip-row">
+        <div class="chip chip-primary">Webcam powered by OpenCV</div>
+        <div class="chip chip-success">Attendance written to SQLite</div>
+        <div class="chip chip-danger">Duplicate entries blocked per date</div>
+      </div>
+
+      <div class="hero-actions mt-20">
+        <a href="{{ url_for('start_recognition') }}" class="btn btn-primary">
+          Start Face Recognition
+        </a>
+        <a href="{{ url_for('export_csv') }}" class="btn btn-ghost">
+          Download CSV Report
+        </a>
+      </div>
+
+      <p class="muted" style="font-size: 12px; margin-top: 10px;">
+        When you click <strong>Start Face Recognition</strong>, FRAS opens a camera
+        window on the server machine. Press <strong>q</strong> in that window to end
+        the session.
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Today’s attendance snapshot</div>
+        <p class="card-subtitle">
+          These entries were created automatically by FRAS when a face matched with
+          sufficient confidence.
+        </p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Student ID</th>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if today_attendance %}
+            {% for row in today_attendance %}
+            <tr>
+              <td>{{ row["student_id"] }}</td>
+              <td>{{ row["name"] }}</td>
+              <td>{{ row["date"] }}</td>
+              <td>{{ row["time"] }}</td>
+              <td>
+                <span class="status-badge status-present">
+                  <span class="status-dot-small"></span>
+                  Present
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+              <td colspan="5" class="muted">
+                No attendance marked yet for today. Start a FRAS recognition
+                session to begin capturing presence.
+              </td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

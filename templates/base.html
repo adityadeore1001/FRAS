@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>{% block title %}FRAS – Face Recognition Attendance System{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body class="page">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <a href="{{ url_for('index') }}" class="logo">
+          <div class="logo-mark">
+            <div class="logo-icon"></div>
+          </div>
+          <div>
+            <div class="logo-text-main">FRAS</div>
+            <div class="logo-text-sub">Face Recognition Attendance</div>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a
+            href="{{ url_for('index') }}"
+            class="nav-link {% if request.endpoint == 'index' %}active{% endif %}"
+            >Home</a
+          >
+          <a
+            href="{{ url_for('register') }}"
+            class="nav-link {% if request.endpoint == 'register' %}active{% endif %}"
+            >Register</a
+          >
+          <a
+            href="{{ url_for('login') }}"
+            class="nav-link {% if request.endpoint == 'login' %}active{% endif %}"
+            >Login</a
+          >
+          {% if session.get('admin_logged_in') %}
+          <a
+            href="{{ url_for('admin_dashboard') }}"
+            class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}"
+            >Admin</a
+          >
+          {% elif session.get('student_id') %}
+          <a
+            href="{{ url_for('dashboard') }}"
+            class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}"
+            >Dashboard</a
+          >
+          {% else %}
+          <a
+            href="{{ url_for('admin_dashboard') }}"
+            class="nav-link"
+            >Admin</a
+          >
+          {% endif %}
+
+          {% if session.get('student_id') or session.get('admin_logged_in') %}
+          <a href="{{ url_for('logout') }}" class="nav-cta">
+            <span class="icon">⏻</span>
+            <span>Logout</span>
+          </a>
+          {% else %}
+          <a href="{{ url_for('login') }}" class="nav-cta">
+            <span class="icon">↵</span>
+            <span>Sign in</span>
+          </a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <div class="flash-container">
+      {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+      {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">
+        <span class="flash-dot"></span>
+        <span>{{ message }}</span>
+        <span class="flash-close">&times;</span>
+      </div>
+      {% endfor %}
+      {% endif %}
+      {% endwith %}
+    </div>
+
+    <main class="content-shell">
+      <div class="container">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
+

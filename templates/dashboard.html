@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard · FRAS – Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<section class="dashboard-grid">
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <span class="badge-soft">
+          <span class="pill-pill"></span>
+          FRAS student dashboard
+        </span>
+        <h1 class="hero-title" style="font-size: 1.7rem; margin-top: 14px;">
+          Welcome, {{ student_name }}
+        </h1>
+        <p class="hero-subtitle" style="max-width: 100%; margin-top: 10px;">
+          View your FRAS attendance history recorded by the face recognition system.
+          Your records are stored securely in the institute database.
+        </p>
+      </div>
+
+      <div class="metric-grid">
+        <div class="metric-card">
+          <div class="metric-label">Student ID</div>
+          <div class="metric-value">{{ student_id }}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Total sessions</div>
+          <div class="metric-value">{{ records|length }}</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">System</div>
+          <div class="metric-value">FRAS</div>
+          <div class="metric-trend">Face verification</div>
+        </div>
+      </div>
+
+      <div class="chip-row">
+        <div class="chip chip-success">Marked automatically via camera</div>
+        <div class="chip chip-primary">Duplicate entries blocked per day</div>
+        <div class="chip">Downloadable summary via admin portal</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Attendance history</div>
+        <p class="card-subtitle">
+          Each row represents one successful FRAS face recognition event. Status is
+          recorded as <strong>Present</strong> for that date.
+        </p>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if records %}
+            {% for row in records %}
+            <tr>
+              <td>{{ row["date"] }}</td>
+              <td>{{ row["time"] }}</td>
+              <td>
+                <span class="status-badge status-present">
+                  <span class="status-dot-small"></span>
+                  Present
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr>
+              <td colspan="3" class="muted">
+                No attendance records yet. Once FRAS recognizes you in class, entries
+                will appear here.
+              </td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

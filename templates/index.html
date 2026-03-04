@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}FRAS – Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<section class="columns">
+  <div>
+    <div class="pill">
+      <span class="pill-dot"></span>
+      <span>FRAS – AI Attendance Platform</span>
+    </div>
+
+    <h1 class="hero-title">
+      FRAS –
+      <span class="highlight">Face Recognition Attendance System</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Automate attendance for labs, lectures and training sessions with secure
+      facial recognition. FRAS eliminates manual roll-calls while maintaining
+      auditable, export-ready records.
+    </p>
+
+    <div class="hero-meta">
+      <span class="hero-meta-badge">Real‑time AI verification</span>
+      <span class="muted">Optimized for institutes &amp; diploma projects</span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">
+        Register as Student
+      </a>
+      <a href="{{ url_for('login') }}" class="btn btn-ghost">
+        Login / Admin Access
+      </a>
+    </div>
+
+    <div class="chip-row mt-20">
+      <div class="chip chip-primary">Face recognition powered by OpenCV</div>
+      <div class="chip chip-success">Duplicate attendance prevented per day</div>
+      <div class="chip">One‑click CSV export</div>
+    </div>
+  </div>
+
+  <div class="hero-glass">
+    <div class="hero-glass-header">
+      <div class="hero-glass-title">Live FRAS session</div>
+      <div class="chip">Demo preview · Local camera</div>
+    </div>
+    <div class="hero-glass-body">
+      <div class="hero-glass-row">
+        <div class="hero-avatar"></div>
+        <div>
+          <div style="font-size: 14px; font-weight: 500">Sample Student</div>
+          <div class="muted" style="font-size: 12px; margin-top: 4px">
+            B.Tech · CSE · ID STU‑1042
+          </div>
+          <div class="mt-16">
+            <span class="hero-glass-status">
+              <span class="status-dot"></span>
+              Present · Face verified
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

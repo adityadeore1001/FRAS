@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Register · FRAS – Face Recognition Attendance System{% endblock %}
+
+{% block content %}
+<section class="layout-centered">
+  <div style="max-width: 440px; width: 100%">
+    <div class="card">
+      <div class="card-header">
+        <div class="muted" style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.14em;">
+          Student onboarding
+        </div>
+        <h1 class="card-title" style="margin-top: 8px;">
+          Create your FRAS profile
+        </h1>
+        <p class="card-subtitle">
+          Register once with your details and a clear face image. FRAS will use this
+          to verify your presence in class automatically.
+        </p>
+      </div>
+
+      <form
+        class="form"
+        method="post"
+        enctype="multipart/form-data"
+      >
+        <div>
+          <label class="form-label" for="name">Full Name</label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            class="form-input"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="form-label" for="student_id">Student ID</label>
+          <input
+            id="student_id"
+            name="student_id"
+            type="text"
+            class="form-input"
+            placeholder="e.g. STU-1042"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="form-label" for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            class="form-input"
+            placeholder="you@example.edu"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="form-label" for="password">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            class="form-input"
+            placeholder="Create a secure password"
+            minlength="8"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="form-label" for="face_image">
+            Upload face image
+          </label>
+          <input
+            id="face_image"
+            name="face_image"
+            type="file"
+            accept="image/*"
+            class="form-file"
+            required
+          />
+          <p class="muted" style="font-size: 12px; margin-top: 4px;">
+            Use a single, front-facing photo with good lighting. FRAS only uses this
+            image for attendance verification.
+          </p>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-16">
+          Complete registration
+        </button>
+
+        <p class="muted" style="font-size: 12px; margin-top: 10px;">
+          Already registered?
+          <a href="{{ url_for('login') }}" class="link">Login to FRAS</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
